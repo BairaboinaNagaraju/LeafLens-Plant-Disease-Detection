@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.log
+data/train/
+data/val/
+data/test/
+.hf-cache/
+*.zip
+
+# Downloaded dataset and local checkpoints
+PlantVillage/
+models/**/*.pt
+models/**/*.safetensors

@@ -1,0 +1,36 @@
+{
+  "model": "transfer",
+  "test_count": 10709,
+  "accuracy": 0.8909328602110375,
+  "macro_precision": 0.8682768075351445,
+  "macro_recall": 0.8316841113663288,
+  "macro_f1": 0.8354365159117562,
+  "val_best_accuracy": 0.8996723357778125,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.6435062323240405,
+      "validation_accuracy": 0.8996723357778125
+    },
+    {
+      "epoch": 2,
+      "loss": 0.35914811000527463,
+      "validation_accuracy": 0.5431424559213606
+    },
+    {
+      "epoch": 3,
+      "loss": 0.19479619220692457,
+      "validation_accuracy": 0.5780933062880325
+    },
+    {
+      "epoch": 4,
+      "loss": 0.15272957740937054,
+      "validation_accuracy": 0.7756280230925261
+    },
+    {
+      "epoch": 5,
+      "loss": 0.12568340640287146,
+      "validation_accuracy": 0.3838352317054143
+    }
+  ]
+}

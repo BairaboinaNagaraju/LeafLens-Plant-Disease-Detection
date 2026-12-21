@@ -1,0 +1,10 @@
+__pycache__
+data
+.venv
+models/trained
+
+PlantVillage/
+data/train/
+data/val/
+data/test/
+.git/

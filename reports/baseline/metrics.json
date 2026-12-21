@@ -1,0 +1,21 @@
+{
+  "model": "baseline",
+  "test_count": 10709,
+  "accuracy": 0.6022037538519003,
+  "macro_precision": 0.6138383779017225,
+  "macro_recall": 0.5160359874999221,
+  "macro_f1": 0.49850047022711336,
+  "val_best_accuracy": 0.6024340770791075,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 2.1287778375848023,
+      "validation_accuracy": 0.47121235762209396
+    },
+    {
+      "epoch": 2,
+      "loss": 1.3524618206460148,
+      "validation_accuracy": 0.6024340770791075
+    }
+  ]
+}

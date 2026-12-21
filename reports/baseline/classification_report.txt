@@ -1,0 +1,44 @@
+                                                    precision    recall  f1-score   support
+
+                                Apple___Apple_scab       0.48      0.34      0.40       127
+                                 Apple___Black_rot       0.70      0.16      0.26       146
+                          Apple___Cedar_apple_rust       0.57      0.15      0.24        52
+                                   Apple___healthy       0.70      0.66      0.68       286
+                               Blueberry___healthy       0.88      0.86      0.87       324
+          Cherry_(including_sour)___Powdery_mildew       0.81      0.46      0.59       219
+                 Cherry_(including_sour)___healthy       0.61      0.58      0.59       123
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot       0.56      0.08      0.15       107
+                       Corn_(maize)___Common_rust_       0.93      0.88      0.90       217
+               Corn_(maize)___Northern_Leaf_Blight       0.64      0.47      0.54       220
+                            Corn_(maize)___healthy       1.00      0.30      0.46       250
+                                 Grape___Black_rot       0.24      0.35      0.29       168
+                      Grape___Esca_(Black_Measles)       0.46      0.82      0.59       284
+        Grape___Leaf_blight_(Isariopsis_Leaf_Spot)       0.67      0.63      0.65       204
+                                   Grape___healthy       0.68      0.19      0.30       100
+          Orange___Haunglongbing_(Citrus_greening)       0.80      0.76      0.78       980
+                            Peach___Bacterial_spot       0.76      0.60      0.67       542
+                                   Peach___healthy       0.93      0.58      0.71        71
+                     Pepper,_bell___Bacterial_spot       0.62      0.05      0.09       166
+                            Pepper,_bell___healthy       0.48      0.25      0.33       283
+                             Potato___Early_blight       0.34      0.88      0.49       164
+                              Potato___Late_blight       0.30      0.58      0.39       212
+                                  Potato___healthy       0.26      0.44      0.33        32
+                               Raspberry___healthy       0.86      0.04      0.07       162
+                                 Soybean___healthy       0.71      0.90      0.79       973
+                           Squash___Powdery_mildew       0.50      0.90      0.65       378
+                          Strawberry___Leaf_scorch       0.88      0.58      0.70       200
+                              Strawberry___healthy       0.22      0.54      0.32        80
+                           Tomato___Bacterial_spot       0.75      0.65      0.69       436
+                             Tomato___Early_blight       0.57      0.11      0.19       215
+                              Tomato___Late_blight       0.83      0.29      0.43       375
+                                Tomato___Leaf_Mold       0.47      0.53      0.50       172
+                       Tomato___Septoria_leaf_spot       0.64      0.31      0.42       337
+     Tomato___Spider_mites Two-spotted_spider_mite       0.36      0.47      0.41       320
+                              Tomato___Target_Spot       0.36      0.64      0.46       288
+            Tomato___Tomato_Yellow_Leaf_Curl_Virus       0.75      0.67      0.71      1100
+                      Tomato___Tomato_mosaic_virus       0.54      0.92      0.68        66
+                                  Tomato___healthy       0.47      0.99      0.64       330
+
+                                          accuracy                           0.60     10709
+                                         macro avg       0.61      0.52      0.50     10709
+                                      weighted avg       0.66      0.60      0.59     10709

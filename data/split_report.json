@@ -1,0 +1,13 @@
+{
+  "source": "https://huggingface.co/datasets/mohanty/PlantVillage",
+  "splits": {
+    "train": 36209,
+    "val": 6409,
+    "test": 10709
+  },
+  "classes": 38,
+  "leaf_group_overlap": 0,
+  "overlapping_source_groups": 49,
+  "excluded_training_images": 978,
+  "grouping": "Published map and deterministic split of training leaf groups; author fallback for unmatched IDs."
+}
