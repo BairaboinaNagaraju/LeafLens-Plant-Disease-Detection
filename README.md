@@ -18,12 +18,34 @@ See [baseline metrics](reports/baseline/metrics.json), [trained metrics](reports
 
 ![Held-out confusion matrix](reports/trained/confusion_matrix.jpg)
 
+## Leaf-image validation (new, 2026-12-26)
+
+The application now rejects invalid, non-leaf, very blurry and undersized images before invoking its 38-class disease head. A separate binary gate uses frozen embeddings from the trained MobileNetV2 backbone, standardized logistic regression and a validation-selected acceptance threshold. The 38-class disease model is unchanged.
+
+- Dataset: 712 Open Images V7 non-leaf photos with human-verified object labels (29 selected categories); separate train/validation/test image IDs. Additional synthetic flat, random, striped and text/shape images serve as basic invalid cases. Positive images were sampled from the existing group-disjoint PlantVillage train/val/test splits.
+- Gate held-out test: 550 images (380 leaf, 170 non-leaf including synthetic); **99.64% binary gate accuracy**, **169/170 non-leaf images rejected**, **379/380 real leaf images accepted** before quality filtering. On natural non-leaf photos: 129/130 rejected.
+- Combined gate and quality filter: 169/170 non-leaf rejected; 374/380 held-out leaf images accepted. Simulated severe blur: 380/380 detected (Gaussian blur radius 4 after resizing; real-world blur accuracy not established).
+- These are curated held-out tests, not evidence the model can detect every arbitrary photo or accurately diagnose field leaves. One non-leaf test photo was accepted. The original disease-model test score remains 89.09%, including weak classes.
+
+See [leaf-gate metrics](reports/leaf_gate/metrics.json) and `prepare_leaf_gate.py`. Sample manifests are generated locally and excluded from Git. The input gate parameters are tied to the exact trained disease backbone via its SHA-256 fingerprint. To reproduce locally (after training the disease model):
+
+```bash
+python prepare_leaf_gate.py
+python train_leaf_gate.py
+python -m unittest discover -s tests -v
+python app.py
+```
+
+The local trained-model archive includes `models/leaf_gate/gate.npz` and the original trained checkpoint. Source and reports can be shared independently; raw data and trained-model binaries should not be publicly redistributed without checking terms. Open Images dataset information: https://storage.googleapis.com/openimages/web/download_v7.html. Its source IDs are retained in the local non-leaf manifest. 
+
+API: `/health` confirms both models are ready. `/analyze` returns HTTP 422 with a clear message and no disease prediction when an image fails validation. If the gate is missing or incompatible, the API fails closed with HTTP 503 rather than returning an unchecked diagnosis.
+
 ## Architecture
 
 ```
-Leaf image -> preprocessing -> MobileNetV2 -> 38-class probabilities
+Image -> quality + leaf/non-leaf gate -> preprocessing -> MobileNetV2 -> 38-class probabilities
                              -> Grad-CAM -> explanation overlay
-Flask /analyze -> top 3 + confidence + uncertain flag + overlay
+Flask /analyze -> 422 if rejected; otherwise top 3 + confidence + uncertain flag + overlay
 ```
 
 ## Run locally
@@ -35,7 +57,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The app expects a trained MobileNetV2 checkpoint in `models/trained` (or set `LEAF_MODEL_DIR` to your trained model directory). This public source repository does **not** distribute the pretrained-derived weight binaries, because redistribution terms for the upstream checkpoint are not clearly specified. The trained configuration is included. Reproduce the model using the steps below, or use a locally saved trained checkpoint with its config and processor. Open http://127.0.0.1:7860 only after the checkpoint is in place.
+The app expects a trained MobileNetV2 checkpoint in `models/trained` (or set `LEAF_MODEL_DIR` to your trained model directory). The public source repository does **not** distribute the pretrained-derived weight binaries, because redistribution terms for the upstream checkpoint are not clearly specified. The trained configuration is included. Reproduce the model using the steps below, or use a locally saved trained checkpoint with its config and processor. The input validator must also be available as models/leaf_gate/gate.npz. Open http://127.0.0.1:7860 only after both checkpoints are in place. On Windows, use run-validated.cmd with a compatible local Python installation to open http://127.0.0.1:7861.
 
 ## Reproduce training
 
@@ -67,3 +89,4 @@ The trained app returned HTTP 200 for both health and model inference, with 38 c
 Python · PyTorch · Transformers · Flask · NumPy · scikit-learn · HTML/CSS/JavaScript
 
 [Data and model attribution](ATTRIBUTION.md)
+

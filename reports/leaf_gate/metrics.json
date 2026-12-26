@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "method": "frozen trained MobileNetV2 embeddings plus standardized logistic regression",
+  "threshold": 0.117,
+  "blur_threshold": 53.57297359466553,
+  "model_sha256": "bae03e448ebc6c82632a3549f3aa0625b7f5a71f587cbb29c4df542d9c1064e7",
+  "selection": "Validation false accept <= 2%, maximize leaf acceptance; quality cutoff 0.5th percentile sharp validation leaves",
+  "negative_source": "Open Images V7 human-verified image labels, selected object categories; synthetic solid/striped/noise/text images",
+  "limitation": "PlantVillage lab leaves vs curated non-leaf photos; labels not verified at pixel level; field/OOD performance not established.",
+  "train": {
+    "n": 1394,
+    "n_leaf": 902,
+    "n_nonleaf": 492,
+    "gate_confusion_matrix_nonleaf_leaf": [
+      [
+        492,
+        0
+      ],
+      [
+        0,
+        902
+      ]
+    ],
+    "gate_accuracy": 1.0,
+    "roc_auc": 1.0,
+    "leaf_acceptance": 1.0,
+    "nonleaf_rejection": 1.0,
+    "natural_nonleaf_rejection": 1.0,
+    "synthetic_nonleaf_rejection": 1.0,
+    "sharp_leaf_quality_rejection": 0.005543237250554324,
+    "simulated_blur_rejection": 1.0,
+    "combined_confusion_matrix_nonleaf_leaf": [
+      [
+        492,
+        0
+      ],
+      [
+        5,
+        897
+      ]
+    ]
+  },
+  "validation": {
+    "n": 542,
+    "n_leaf": 372,
+    "n_nonleaf": 170,
+    "gate_confusion_matrix_nonleaf_leaf": [
+      [
+        170,
+        0
+      ],
+      [
+        0,
+        372
+      ]
+    ],
+    "gate_accuracy": 1.0,
+    "roc_auc": 1.0,
+    "leaf_acceptance": 1.0,
+    "nonleaf_rejection": 1.0,
+    "natural_nonleaf_rejection": 1.0,
+    "synthetic_nonleaf_rejection": 1.0,
+    "sharp_leaf_quality_rejection": 0.005376344086021506,
+    "simulated_blur_rejection": 1.0,
+    "combined_confusion_matrix_nonleaf_leaf": [
+      [
+        170,
+        0
+      ],
+      [
+        2,
+        370
+      ]
+    ]
+  },
+  "test": {
+    "n": 550,
+    "n_leaf": 380,
+    "n_nonleaf": 170,
+    "gate_confusion_matrix_nonleaf_leaf": [
+      [
+        169,
+        1
+      ],
+      [
+        1,
+        379
+      ]
+    ],
+    "gate_accuracy": 0.9963636363636363,
+    "roc_auc": 0.9999690402476781,
+    "leaf_acceptance": 0.9973684210526316,
+    "nonleaf_rejection": 0.9941176470588236,
+    "natural_nonleaf_rejection": 0.9923076923076923,
+    "synthetic_nonleaf_rejection": 1.0,
+    "sharp_leaf_quality_rejection": 0.013157894736842105,
+    "simulated_blur_rejection": 1.0,
+    "combined_confusion_matrix_nonleaf_leaf": [
+      [
+        169,
+        1
+      ],
+      [
+        6,
+        374
+      ]
+    ]
+  }
+}
